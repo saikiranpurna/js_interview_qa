@@ -1,0 +1,3 @@
+class Node{constructor(k,v){this.k=k;this.v=v;this.p=null;this.n=null;}}
+class LRUCache{constructor(c){this.c=c;this.map=new Map();this.h=new Node(-1,-1);this.t=new Node(-1,-1);this.h.n=this.t;this.t.p=this.h;}rem(x){x.p.n=x.n;x.n.p=x.p;}ins(x){x.n=this.h.n;x.p=this.h;this.h.n.p=x;this.h.n=x;}get(k){if(!this.map.has(k))return-1;const x=this.map.get(k);this.rem(x);this.ins(x);return x.v;}put(k,v){if(this.map.has(k)){const x=this.map.get(k);x.v=v;this.rem(x);this.ins(x);return;}if(this.map.size===this.c){const l=this.t.p;this.rem(l);this.map.delete(l.k);}const x=new Node(k,v);this.ins(x);this.map.set(k,x);}}
+const lru=new LRUCache(2);lru.put(1,1);lru.put(2,2);console.log(lru.get(1));lru.put(3,3);console.log(lru.get(2));

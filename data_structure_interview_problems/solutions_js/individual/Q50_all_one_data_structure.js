@@ -1,0 +1,2 @@
+class AllOne{constructor(){this.m=new Map();}inc(k){this.m.set(k,(this.m.get(k)||0)+1);}dec(k){if(!this.m.has(k))return;const v=this.m.get(k)-1;if(v===0)this.m.delete(k);else this.m.set(k,v);}getMaxKey(){let bk='';let bv=-Infinity;for(const [k,v] of this.m){if(v>bv){bv=v;bk=k;}}return bk;}getMinKey(){let bk='';let bv=Infinity;for(const [k,v] of this.m){if(v<bv){bv=v;bk=k;}}return bk;}}
+const ao=new AllOne();ao.inc('hello');ao.inc('hello');ao.inc('leet');console.log(ao.getMaxKey(),ao.getMinKey());

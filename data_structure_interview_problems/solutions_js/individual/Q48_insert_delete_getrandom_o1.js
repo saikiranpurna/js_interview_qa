@@ -1,0 +1,2 @@
+class RandomizedSet{constructor(){this.a=[];this.p=new Map();}insert(v){if(this.p.has(v))return false;this.p.set(v,this.a.length);this.a.push(v);return true;}remove(v){if(!this.p.has(v))return false;const i=this.p.get(v),last=this.a[this.a.length-1];this.a[i]=last;this.p.set(last,i);this.a.pop();this.p.delete(v);return true;}getRandom(){return this.a[Math.floor(Math.random()*this.a.length)];}}
+const rs=new RandomizedSet();console.log(rs.insert(1),rs.remove(2),rs.insert(2),rs.remove(1));

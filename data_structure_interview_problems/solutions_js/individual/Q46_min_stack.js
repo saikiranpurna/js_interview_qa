@@ -1,0 +1,2 @@
+class MinStack{constructor(){this.s=[];this.m=[];}push(v){this.s.push(v);if(!this.m.length||v<=this.m[this.m.length-1])this.m.push(v);}pop(){const v=this.s.pop();if(v===this.m[this.m.length-1])this.m.pop();return v;}top(){return this.s[this.s.length-1];}getMin(){return this.m[this.m.length-1];}}
+const st=new MinStack();st.push(-2);st.push(0);st.push(-3);console.log(st.getMin());st.pop();console.log(st.top(),st.getMin());
